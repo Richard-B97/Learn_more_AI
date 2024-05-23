@@ -73,7 +73,7 @@ from sklearn.metrics import f1_score, recall_score, accuracy_score
 f1_score = round(f1_score(y_test, y_test_pred), 2)
 recall_score = round(recall_score(y_test, y_test_pred), 2)
 
-ytrue_ypred_pair = (y_test, y_test_pred)
+ytrue_ypred_pair = (y_val, y_val_pred)
 accuracy_score = accuracy_score(*ytrue_ypred_pair)
 
 print("""\n==================================
