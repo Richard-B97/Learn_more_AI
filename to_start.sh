@@ -6,6 +6,8 @@ pip install pandas
 # mkdir -p ./.kaggle        # don't bother with this
 # cp kaggle.json ./.kaggle/ # or this
 
+pip install scikit-learn
+
 # the ones you ACTUALLY NEED
 kaggle datasets download -d mlg-ulb/creditcardfraud
 unzip creditcardfraud.zip
