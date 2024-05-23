@@ -72,7 +72,9 @@ from sklearn.metrics import f1_score, recall_score, accuracy_score
 
 f1_score = round(f1_score(y_test, y_test_pred), 2)
 recall_score = round(recall_score(y_test, y_test_pred), 2)
-# accuracy_score = accuracy_score(y_true, y_pred)
+
+ytrue_ypred_pair = (y_test, y_test_pred)
+accuracy_score = accuracy_score(*ytrue_ypred_pair)
 
 print("""\n==================================
 RESULTS
@@ -82,4 +84,4 @@ print("Sensitivity/Recall for Logistic Regression Model 1 : {recall_score}".form
 
 print("F1 Score for Logistic Regression Model 1 : {f1_score}".format(f1_score = f1_score))
 
-# print("Accuracy Score for Logistic Regression Model 1 : {accuracy_score}".format(accuracy_score = accuracy_score))
+print("Accuracy Score for Logistic Regression Model 1 : {accuracy_score}".format(accuracy_score = accuracy_score))
