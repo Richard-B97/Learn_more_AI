@@ -2,6 +2,9 @@
 Minimal character-level Vanilla RNN model. Written by Andrej Karpathy (@karpathy)
 BSD License
 """
+# Original but for Python2 at https://gist.github.com/karpathy/d4dee566867f8291f086#gistcomment-2180482
+# Alternate version adjusted for Python3 at https://gist.github.com/ijkilchenko/84be862a5e18240c59b4505177c9c34c
+
 import numpy as np
 
 # data I/O
