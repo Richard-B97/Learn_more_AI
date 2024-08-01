@@ -20,7 +20,7 @@ if __name__ == "__main__":
         'input_ids': [40, 1842, 3555, 3835], 
         'attention_mask': [1, 1, 1, 1]
     }
-    print(tokens.data, type(tokens.data)) # tokens.data is the actual dictionary
+    print("tokens.data", tokens.data, type(tokens.data)) # tokens.data is the actual dictionary
     decoded_text = tokenizer.decode(tokens["input_ids"])
     print(decoded_text) # I love reading books
     
@@ -28,10 +28,24 @@ if __name__ == "__main__":
     #======================================================================
     text = "\nFrustrating tasks are always tedious to get through. Do you practice karate?"
     tokens = tokenizer(text)
+    print("tokens.data: ", end="")
     pprint(tokens.data)
     decoded_text = tokenizer.decode(tokens["input_ids"])
     print(decoded_text)
 
-    print(tokens.tokens())
+    print("\ntokens:", tokens.tokens())
+    print("\nword ids:", tokens.word_ids())
+
+    altered_text = "\n Frustrating tasks are always tedious to get through . Do you practice karate ?"
+    altered_text = altered_text.split(" ")
+    word_ids = tokens.word_ids()
+    print("\ncorresponding words: ", [altered_text[id] for id in word_ids])
+
+    tokens_to_words = []
+    for i, token in enumerate(tokens.tokens()):
+        tokens_to_words.append({token : altered_text[word_ids[i]]})
+
+    print("\ntokens_to_words:")
+    pprint(tokens_to_words)
 
     pass
