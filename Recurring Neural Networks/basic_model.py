@@ -47,5 +47,9 @@ if __name__ == "__main__":
 
     print("\ntokens_to_words:")
     pprint(tokens_to_words)
+    for i in range(20):
+        # Seems to be the "units" for the using the .word_ids() method on the BatchEncoding object
+        # Returns None if it does not exist
+        print(tokens.token_to_word(i))
 
     pass
