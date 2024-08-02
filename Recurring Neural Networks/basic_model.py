@@ -10,10 +10,8 @@ def p():
     pass
 
 if __name__ == "__main__":
-    # model = transformers.AutoModel.from_pretrained('bert-base-cased')
-    # print(model, type(model))
     tokenizer = transformers.AutoTokenizer.from_pretrained("gpt2")
-    text = "Frustrating tasks are always tedious to get through. Do you practice karate?"
+    text = "I love reading books"
     tokens = tokenizer(text)
     pprint(tokens) # {'input_ids': [40, 1842, 3555, 3835], 'attention_mask': [1, 1, 1, 1]}
     {
@@ -52,4 +50,14 @@ if __name__ == "__main__":
         # Returns None if it does not exist
         print(tokens.token_to_word(i))
 
-    pass
+    #==========================================================================
+    tokenizer = transformers.AutoTokenizer.from_pretrained("microsoft/codebert-base")
+    text = "I love reading books"
+    tokens = tokenizer(text)
+    print("\n\n=============================microsoft/codebert-base")
+    pprint(tokens)
+    print(f"decoded text: '{tokenizer.decode(tokens['input_ids'])}'")
+
+
+    # model = transformers.AutoModel.from_pretrained('microsoft/codebert-base')
+    # print(model, type(model))
