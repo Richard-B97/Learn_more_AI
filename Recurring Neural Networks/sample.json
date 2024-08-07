@@ -1,0 +1,506 @@
+[
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer number = null; System.out.println(number.toString()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer number = 10; System.out.println(number.toString()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = null; System.out.println(list.size()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); System.out.println(list.size()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, String> map = new HashMap<>(); map.put(\"key\", null); System.out.println(map.get(\"key\".length())); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, String> map = new HashMap<>(); map.put(\"key\", \"value\"); System.out.println(map.get(\"key\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String[] arr = null; System.out.println(arr[0]); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String[] arr = new String[] {\"hello\"}; System.out.println(arr[0]); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; if (str.equals(\"test\")) { System.out.println(\"Match\"); } } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"test\"; if (str.equals(\"test\")) { System.out.println(\"Match\"); } } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { StringBuilder sb = null; sb.append(\"hello\"); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { StringBuilder sb = new StringBuilder(); sb.append(\"hello\"); System.out.println(sb.toString()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = null; System.out.println(person.getName()); } } class Person { String getName() { return \"Name\"; } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); System.out.println(person.getName()); } } class Person { String getName() { return \"Name\"; } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(null); System.out.println(list.get(0).toUpperCase()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"test\"); System.out.println(list.get(0).toUpperCase()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String[] arr = new String[1]; arr[0] = null; System.out.println(arr[0].length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String[] arr = new String[1]; arr[0] = \"hello\"; System.out.println(arr[0].length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.toUpperCase()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.toUpperCase()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Object obj = null; System.out.println(obj.toString()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Object obj = new Object(); System.out.println(obj.toString()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; if (str != null && str.startsWith(\"A\")) { System.out.println(\"Starts with A\"); } } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"Apple\"; if (str != null && str.startsWith(\"A\")) { System.out.println(\"Starts with A\"); } } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, Integer> map = null; System.out.println(map.get(\"key\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, Integer> map = new HashMap<>(); map.put(\"key\", 1); System.out.println(map.get(\"key\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { int[] arr = null; System.out.println(arr.length); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { int[] arr = new int[5]; System.out.println(arr.length); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; str = null; System.out.println(str.charAt(0)); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.charAt(0)); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.indexOf('a')); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"example\"; System.out.println(str.indexOf('a')); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); System.out.println(list.get(0).length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"test\"); System.out.println(list.get(0).length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.concat(\"world\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.concat(\" world\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.split(\" \")[0]); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello world\"; System.out.println(str.split(\" \")[0]); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = null; System.out.println(list.isEmpty()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); System.out.println(list.isEmpty()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; str.toLowerCase(); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"HELLO\"; System.out.println(str.toLowerCase()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer[] arr = null; System.out.println(arr[0]); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer[] arr = new Integer[] {1}; System.out.println(arr[0]); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"text\"; str = null; System.out.println(str.equals(\"other\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"text\"; System.out.println(str.equals(\"other\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, List<String>> map = new HashMap<>(); System.out.println(map.get(\"key\").size()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, List<String>> map = new HashMap<>(); map.put(\"key\", new ArrayList<>()); System.out.println(map.get(\"key\").size()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"test\"; str = null; System.out.println(str.length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"test\"; System.out.println(str.length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(null); System.out.println(list.get(0).length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"value\"); System.out.println(list.get(0).length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer[] array = new Integer[1]; System.out.println(array[0].intValue()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer[] array = new Integer[1]; array[0] = 10; System.out.println(array[0].intValue()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = null; list.add(\"test\"); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"test\"); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.trim()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \" hello \"; System.out.println(str.trim()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, String> map = new HashMap<>(); map.put(\"key\", null); String value = map.get(\"key\"); System.out.println(value.length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, String> map = new HashMap<>(); map.put(\"key\", \"value\"); String value = map.get(\"key\"); System.out.println(value.length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.substring(0, 1)); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.substring(0, 1)); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String[] arr = null; System.out.println(arr.length); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String[] arr = new String[] {\"item1\"}; System.out.println(arr.length); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { StringBuilder sb = null; sb.append(\"append\"); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { StringBuilder sb = new StringBuilder(); sb.append(\"append\"); System.out.println(sb.toString()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); person.setAddress(null); System.out.println(person.getAddress().getCity()); } } class Person { private Address address; Address getAddress() { return address; } void setAddress(Address address) { this.address = address; } } class Address { String getCity() { return \"City\"; } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); Address address = new Address(); person.setAddress(address); System.out.println(person.getAddress().getCity()); } } class Person { private Address address; Address getAddress() { return address; } void setAddress(Address address) { this.address = address; } } class Address { String getCity() { return \"City\"; } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.contains(\"test\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"test string\"; System.out.println(str.contains(\"test\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = null; System.out.println(person.getAddress().getCity()); } } class Person { Address getAddress() { return new Address(); } } class Address { String getCity() { return \"City\"; } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); System.out.println(person.getAddress().getCity()); } } class Person { Address getAddress() { return new Address(); } } class Address { String getCity() { return \"City\"; } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(null); for (String s : list) { System.out.println(s.length()); } } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"item\"); for (String s : list) { System.out.println(s.length()); } } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, String> map = new HashMap<>(); map.put(\"key\", \"value\"); System.out.println(map.get(\"key\").toUpperCase().length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, String> map = new HashMap<>(); map.put(\"key\", \"value\"); String value = map.get(\"key\"); if (value != null) { System.out.println(value.toUpperCase().length()); } } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); System.out.println(person.getName().toUpperCase()); } } class Person { String getName() { return null; } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); String name = person.getName(); if (name != null) { System.out.println(name.toUpperCase()); } else { System.out.println(\"No name\"); } } } class Person { String getName() { return \"John\"; } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.substring(0, 5)); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello world\"; System.out.println(str.substring(0, 5)); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = null; list.add(\"item\"); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"item\"); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer number = null; System.out.println(number.compareTo(10)); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer number = 5; System.out.println(number.compareTo(10)); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.toCharArray()[0]); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.toCharArray()[0]); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); System.out.println(list.get(0).length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"item\"); System.out.println(list.get(0).length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.replace(\"a\", \"b\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"apple\"; System.out.println(str.replace(\"a\", \"b\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = null; System.out.println(person.getAge()); } } class Person { int getAge() { return 30; } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); System.out.println(person.getAge()); } } class Person { int getAge() { return 30; } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.equalsIgnoreCase(\"test\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"TEST\"; System.out.println(str.equalsIgnoreCase(\"test\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer num = null; System.out.println(num + 10); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer num = 5; System.out.println(num + 10); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"example\"; str = null; System.out.println(str.startsWith(\"ex\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"example\"; System.out.println(str.startsWith(\"ex\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); System.out.println(list.get(1).length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"item\"); System.out.println(list.get(0).length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"test\"; str = null; System.out.println(str.hashCode()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"test\"; System.out.println(str.hashCode()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.substring(0)); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.substring(0)); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(null); list.remove(null); System.out.println(list.get(0).length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"item\"); list.remove(\"item\"); System.out.println(list.isEmpty()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer num = null; System.out.println(num.doubleValue()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Integer num = 10; System.out.println(num.doubleValue()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.split(\" \")[0]); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"split example\"; System.out.println(str.split(\" \")[0]); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.compareTo(\"test\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"test\"; System.out.println(str.compareTo(\"test\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.isEmpty()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"\"; System.out.println(str.isEmpty()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, Integer> map = new HashMap<>(); map.put(\"key\", null); System.out.println(map.get(\"key\").intValue()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Map<String, Integer> map = new HashMap<>(); map.put(\"key\", 5); System.out.println(map.get(\"key\").intValue()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; str = null; System.out.println(str.concat(\" world\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"hello\"; System.out.println(str.concat(\" world\")); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(null); list.add(\"item\"); System.out.println(list.get(0).length()); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { List<String> list = new ArrayList<>(); list.add(\"item\"); System.out.println(list.get(0).length()); } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); System.out.println(person.getAddress().getStreet().length()); } } class Person { Address getAddress() { return new Address(); } } class Address { String getStreet() { return null; } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { Person person = new Person(); Address address = person.getAddress(); if (address.getStreet() != null) { System.out.println(address.getStreet().length()); } else { System.out.println(\"Street is null\"); } } } class Person { Address getAddress() { return new Address(); } } class Address { String getStreet() { return \"123 Main St\"; } }",
+        "label": 1
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = null; System.out.println(str.matches(\"regex\")); } }",
+        "label": 0
+    },
+    {
+        "text": "public class Main { public static void main(String[] args) { String str = \"text\"; System.out.println(str.matches(\"t.*\")); } }",
+        "label": 1
+    }
+]
