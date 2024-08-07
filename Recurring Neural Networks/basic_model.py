@@ -416,18 +416,37 @@ class ActionManagerImpl extends CancelHandler implements ActionManager, Serializ
     data = simple_randomize_order(data) # shuffles around the things
     print(f"data has {len(data)} items")
     
-    train_data = data[:30]
-    test_data = data[31:]
+    # train_data = data[:30]
+    # test_data = data[31:]
     
     # Load the dataset
-    dataset = load_dataset("json", data_files="Recurring Neural Networks/sample.json")
+    with open("Recurring Neural Networks/sample.json") as in_json:
+        data_from_json = json.load(in_json)
 
-    print(dataset) # automatically maps it to "train"
+    # Convert to Dataset objects
+    train_dataset = Dataset.from_dict({"text": [d["text"] for d in data_from_json[:30]], "label": [d["label"] for d in data_from_json[:30]]})
+    validation_dataset = Dataset.from_dict({"text": [d["text"] for d in data_from_json[31:]], "label": [d["label"] for d in data_from_json[31:]]})
+
+    # Create DatasetDict
+    dataset = DatasetDict({
+        "train": train_dataset,
+        "validation": validation_dataset
+    })
+
+    # Print the dataset dictionary
+    print(dataset)
+
+
     # 0 is "buggy", 1 is "non-buggy"
     # Print the first example
     print(dataset["train"][0])
     print(dataset["train"].features)
     print(dataset["train"].data)
+    
+    print()
+    print(dataset["validation"][0])
+    print(dataset["validation"].features)
+    print(dataset["validation"].data)
     
     tokenized_datasets = dataset.map(tokenize_function, batched=True)
     try:
@@ -436,21 +455,21 @@ class ActionManagerImpl extends CancelHandler implements ActionManager, Serializ
     except:
         logging.error("An unexpected error occurred\n")
     
-    # ISSUE: 
-    data_collator = transformers.DataCollatorForSequenceClassification(tokenizer=tokenizer, model=model)
+    print(transformers.__version__)
+    # ISSUE: Raises an error
+    data_collator = transformers.DataCollatorWithPadding(tokenizer=tokenizer)
 
-    train_dataset = tokenized_datasets["train"][:25]
     train_dataloader = DataLoader(train_dataset, shuffle=True, batch_size=8, collate_fn=data_collator)
     
 
     training_args = transformers.TrainingArguments(
-        output_dir='./results',          # output directory
-        num_train_epochs=3,              # number of training epochs
-        per_device_train_batch_size=8,   # batch size for training
-        per_device_eval_batch_size=8,    # batch size for evaluation
-        warmup_steps=500,                # number of warmup steps for learning rate scheduler
-        weight_decay=0.01,               # strength of weight decay
-        logging_dir='./logs',            # directory for storing logs
+        output_dir="Recurring Neural Networks/results",  # output directory
+        num_train_epochs=3,                              # number of training epochs
+        per_device_train_batch_size=8,                   # batch size for training
+        per_device_eval_batch_size=8,                    # batch size for evaluation
+        warmup_steps=500,                                # number of warmup steps for learning rate scheduler
+        weight_decay=0.01,                               # strength of weight decay
+        logging_dir="Recurring Neural Networks/logs",    # directory for storing logs
         logging_steps=10,
         learning_rate=1e-05
     )
