@@ -133,3 +133,73 @@ tokenizer.save_pretrained('./fine-tuned-model')
 ### Summary
 
 This guide provides an overview of the steps to fine-tune a pre-trained model using the `transformers` library. Depending on your specific needs, you might need to adjust parameters or add steps such as custom evaluation metrics. Make sure to review the [Hugging Face documentation](https://huggingface.co/transformers/) for more details and options.
+
+
+
+
+
+
+====================================================
+=======================================================
+The error `AttributeError: module transformers has no attribute DataCollatorForSequenceClassification` typically means that the specific class or function you are trying to use is not available in the version of the `transformers` library you have installed. 
+
+Here are some steps to resolve the issue:
+
+### 1. **Check Your `transformers` Version**
+
+Make sure you are using a version of the `transformers` library that includes the class you need. You can check your version using:
+
+```python
+import transformers
+print(transformers.__version__)
+```
+
+### 2. **Update the `transformers` Library**
+
+If you’re using an outdated version of the library, you might not have access to some classes or functions. Update to the latest version:
+
+```bash
+pip install --upgrade transformers
+```
+
+### 3. **Use the Correct Data Collator**
+
+As of recent versions of the `transformers` library, the correct data collator for sequence classification is `DataCollatorWithPadding`. Here’s how you can use it:
+
+```python
+from transformers import BertTokenizer, DataCollatorWithPadding
+
+# Initialize tokenizer
+tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+
+# Define the data collator with padding
+data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
+
+# Example tokenized dataset
+from datasets import Dataset
+tokenized_dataset = Dataset.from_dict({
+    'input_ids': [[101, 2003, 2023, 102], [101, 2026, 2023, 102]],
+    'attention_mask': [[1, 1, 1, 1], [1, 1, 1, 1]],
+    'labels': [1, 0]
+})
+
+# Create a DataLoader
+from torch.utils.data import DataLoader
+train_dataloader = DataLoader(tokenized_dataset, batch_size=2, collate_fn=data_collator)
+
+# Fetch a batch
+batch = next(iter(train_dataloader))
+print(batch)
+```
+
+### 4. **Check the Documentation**
+
+If you’re unsure which data collator to use, refer to the [Hugging Face Transformers documentation](https://huggingface.co/docs/transformers/main_classes/data_collator). The documentation will have the most up-to-date information on available classes and their usage.
+
+### Summary
+
+- Ensure you have the latest version of the `transformers` library.
+- Use `DataCollatorWithPadding` if `DataCollatorForSequenceClassification` is not available.
+- Refer to the official documentation for the most accurate and up-to-date information.
+
+This should resolve the error and allow you to use the data collator effectively for your training tasks.

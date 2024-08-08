@@ -30,3 +30,5 @@ if d2["train"]["text"][:5] == d2["train"][:5]["text"]:
     print('\nd2["train"]["text"][:5] and d2["train"][:5]["text"] are equivalent')
 else:
     print("\nThey are not equal")
+
+print(d1.shuffle(seed=42))
