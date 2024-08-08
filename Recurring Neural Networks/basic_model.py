@@ -40,7 +40,7 @@ def compute_metrics(eval_pred, metric: str = "accuracy"):
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
-    logging.info("Process has started...")
+    logging.info("Process has started...\n")
     model_name = "microsoft/codebert-base"
     tokenizer = transformers.AutoTokenizer.from_pretrained(model_name)
     model = transformers.AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
@@ -79,18 +79,18 @@ if __name__ == "__main__":
     
         data_collator = transformers.DataCollatorWithPadding(tokenizer=tokenizer)
 
-        train_dataloader = DataLoader(train_dataset, shuffle=True, batch_size=16, collate_fn=data_collator)
+        train_dataloader = DataLoader(train_dataset, shuffle=True, batch_size=8, collate_fn=data_collator)
 
         training_args = transformers.TrainingArguments(
             output_dir="Recurring Neural Networks/results",  # output directory
             num_train_epochs=3,                              # number of training epochs
-            per_device_train_batch_size=16,                   # batch size for training
-            per_device_eval_batch_size=16,                    # batch size for evaluation
+            per_device_train_batch_size=8,                   # batch size for training
+            per_device_eval_batch_size=8,                    # batch size for evaluation
             warmup_steps=500,                                # number of warmup steps for learning rate scheduler
             weight_decay=0.01,                               # strength of weight decay
             logging_dir="Recurring Neural Networks/logs",    # directory for storing logs
             logging_steps=10,
-            learning_rate=1e-3
+            learning_rate=1e-2
         )
 
         trainer = transformers.Trainer(
