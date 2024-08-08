@@ -90,7 +90,7 @@ if __name__ == "__main__":
             weight_decay=0.01,                               # strength of weight decay
             logging_dir="Recurring Neural Networks/logs",    # directory for storing logs
             logging_steps=10,
-            learning_rate=1e-02
+            learning_rate=1e-3
         )
 
         trainer = transformers.Trainer(
