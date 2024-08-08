@@ -4,7 +4,7 @@ import logging
 import numpy as np
 import random
 import evaluate
-import evaluate.loading
+from evaluate.loading import EvaluationModule
 from torch.utils.data import DataLoader
 from pprint import pprint
 from datasets import load_dataset, Dataset, DatasetDict
@@ -33,7 +33,7 @@ def simple_randomize_order(dataset: list):
 def compute_metrics(eval_pred, metric: str = "accuracy"):
     logits, labels = eval_pred
     predictions = np.argmax(logits, axis=-1)
-    metric: evaluate.loading.EvaluationModule = evaluate.load(metric)
+    metric: EvaluationModule = evaluate.load(metric)
     
     return metric.compute(predictions=predictions, references=labels)
 
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     logging.info("Process has started...")
     model_name = "microsoft/codebert-base"
     tokenizer = transformers.AutoTokenizer.from_pretrained(model_name)
-    model = transformers.AutoModel.from_pretrained(model_name, num_labels=2)
+    model = transformers.AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
 
     # Load the dataset
     with open("Recurring Neural Networks/sample.json") as in_json:
@@ -66,7 +66,7 @@ if __name__ == "__main__":
     
     tokenized_datasets = dataset.map(tokenize_function, batched=True)
     
-    # assigns the data set with the input ids and atetention mask, e.t.c (necessary for the trainer) to the respective datasets
+    # assign the dataset with the input_ids and attention_mask
     train_dataset = tokenized_datasets["train"]
     validation_dataset = tokenized_datasets["validation"]
     
@@ -89,7 +89,6 @@ if __name__ == "__main__":
             print(train_dataset, file=results)
             print(train_dataset[0], file=results)
     
-    
         data_collator = transformers.DataCollatorWithPadding(tokenizer=tokenizer)
 
         train_dataloader = DataLoader(train_dataset, shuffle=True, batch_size=8, collate_fn=data_collator)
@@ -106,15 +105,15 @@ if __name__ == "__main__":
             learning_rate=1e-05
         )
 
-
         trainer = transformers.Trainer(
             model=model,                         # the instantiated Transformers model to be trained
             args=training_args,                  # training arguments, defined above
             data_collator=data_collator,         # the data collator
             train_dataset=train_dataset,         # training dataset
+            eval_dataset=validation_dataset,     # evaluation dataset
+            compute_metrics=compute_metrics      # function to compute metrics
         )
 
-        
         # Training...
         trainer.train()
     except Exception as msg:
