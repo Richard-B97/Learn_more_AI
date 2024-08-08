@@ -60,9 +60,6 @@ if __name__ == "__main__":
         "train": train_dataset.shuffle(seed=43),
         "validation": validation_dataset.shuffle(seed=43)
     })
-
-    # Print the dataset dictionary
-    print(dataset)
     
     tokenized_datasets = dataset.map(tokenize_function, batched=True)
     
@@ -72,15 +69,6 @@ if __name__ == "__main__":
     
     
     # "label" meaning: 0 is "buggy", 1 is "non-buggy"
-    # Print the first training example
-    print(train_dataset[0])
-    print(train_dataset.features)
-    
-    # Print the first validation example
-    print()
-    print(validation_dataset[0])
-    print(validation_dataset.features)
-
     try:
         with open("Recurring Neural Networks/results.log", "w") as results:
             pprint(tokenized_datasets["train"][0], stream=results)
@@ -91,18 +79,18 @@ if __name__ == "__main__":
     
         data_collator = transformers.DataCollatorWithPadding(tokenizer=tokenizer)
 
-        train_dataloader = DataLoader(train_dataset, shuffle=True, batch_size=8, collate_fn=data_collator)
+        train_dataloader = DataLoader(train_dataset, shuffle=True, batch_size=16, collate_fn=data_collator)
 
         training_args = transformers.TrainingArguments(
             output_dir="Recurring Neural Networks/results",  # output directory
             num_train_epochs=3,                              # number of training epochs
-            per_device_train_batch_size=8,                   # batch size for training
-            per_device_eval_batch_size=8,                    # batch size for evaluation
+            per_device_train_batch_size=16,                   # batch size for training
+            per_device_eval_batch_size=16,                    # batch size for evaluation
             warmup_steps=500,                                # number of warmup steps for learning rate scheduler
             weight_decay=0.01,                               # strength of weight decay
             logging_dir="Recurring Neural Networks/logs",    # directory for storing logs
             logging_steps=10,
-            learning_rate=1e-05
+            learning_rate=1e-02
         )
 
         trainer = transformers.Trainer(
